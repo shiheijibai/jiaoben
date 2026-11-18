@@ -1,0 +1,41 @@
+diff --git a/build/BUILD.gn b/build/BUILD.gn
+index 1a9cfa9f15c..de4e328d4f0 100644
+--- a/build/BUILD.gn
++++ b/build/BUILD.gn
+@@ -197,6 +197,7 @@ ohos_shared_library("libace_compatible_components") {
+   if (is_ohos) {
+     version_script = "libace_compatible_components.map"
+     deps += [ "$ace_root/frameworks/compatible:ace_compatible_source_ohos" ]
++    configs = [ "$ace_root:ace_coverage_config" ]
+   } else if (use_mingw_win) {
+     deps += [ "$ace_root/frameworks/compatible:ace_compatible_source_windows" ]
+   } else if (use_mac) {
+diff --git a/test/benchmark/components/BUILD.gn b/test/benchmark/components/BUILD.gn
+index d95c76d9fad..d8c754cb5fa 100644
+--- a/test/benchmark/components/BUILD.gn
++++ b/test/benchmark/components/BUILD.gn
+@@ -22,6 +22,8 @@ ohos_benchmarktest("ace_components") {
+     "text_benchmark.cpp",
+   ]
+ 
++  configs = [ "$ace_root/test/unittest:ace_coverage_config" ]
++
+   deps = [
+     "$ace_root/test/unittest:ace_base",
+     "$ace_root/test/unittest:ace_components_base",
+diff --git a/test/unittest/core/manager/BUILD.gn b/test/unittest/core/manager/BUILD.gn
+index 2f89d35d807..b63ca38a1d5 100644
+--- a/test/unittest/core/manager/BUILD.gn
++++ b/test/unittest/core/manager/BUILD.gn
+@@ -442,7 +442,10 @@ ohos_unittest("content_change_manager_translate_test_ng") {
+     "content_change_manager_translate_test_ng.cpp",
+   ]
+ 
+-  configs = [ ":content_change_manager_translate_test_config" ]
++  configs = [
++    ":content_change_manager_translate_test_config",
++    "$ace_root/test/unittest:ace_coverage_config",
++  ]
+ 
+   deps = [
+     "$ace_root/test/mock/frameworks/core/components_ng/base:mock_frame_node_base",
